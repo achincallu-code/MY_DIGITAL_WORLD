@@ -16,6 +16,10 @@
  function updateCarouselControls(){
   const pages=grid.querySelectorAll('.project-page'), total=pages.length;
   const current=total?Math.min(total-1,Math.round(grid.scrollLeft/grid.clientWidth)):0;
+  if(compactCatalog.matches&&total){
+   const height=`${pages[current].offsetHeight}px`;
+   if(grid.style.height!==height)grid.style.height=height;
+  }else grid.style.removeProperty('height');
   pageStatus.textContent=total?`${current+1} / ${total}`:'';
   previousPage.disabled=current===0;
   nextPage.disabled=current>=total-1;
@@ -44,6 +48,7 @@
  render();
  compactCatalog.addEventListener('change',render);
  grid.addEventListener('scroll',updateCarouselControls,{passive:true});
+ window.addEventListener('resize',updateCarouselControls,{passive:true});
  function changeCarouselPage(direction){
   const pages=grid.querySelectorAll('.project-page'),current=Math.round(grid.scrollLeft/grid.clientWidth);
   const target=pages[Math.max(0,Math.min(pages.length-1,current+direction))];
