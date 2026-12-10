@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('js')</script>
   <meta name="theme-color" content="#080b16">
   <meta name="description" content="MY DIGITAL WORLD — portafolio de proyectos web y experiencias digitales.">
   <title>MY DIGITAL WORLD — Portafolio digital</title>
@@ -11,6 +12,20 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Cargando MY DIGITAL WORLD">
+    <div class="page-loader-card">
+      <div class="loader-orbit-stage" aria-hidden="true">
+        <span class="loader-orbit loader-orbit-one"></span>
+        <span class="loader-orbit loader-orbit-two"></span>
+        <span class="loader-orbit loader-orbit-three"></span>
+        <span class="loader-core"><img src="assets/profile-avatar.png" alt=""></span>
+      </div>
+      <div class="loader-brand">MY DIGITAL <b>WORLD</b></div>
+      <p class="loader-message">Preparando tu universo digital</p>
+      <div class="loader-progress" aria-hidden="true"><span></span></div>
+      <span class="loader-caption">CARGANDO EXPERIENCIA</span>
+    </div>
+  </div>
   <header class="topbar">
     <a class="brand" href="#inicio" aria-label="MY DIGITAL WORLD, inicio"><span class="brand-mark"><img src="assets/profile-avatar.png" alt=""></span><span>MY DIGITAL <b>WORLD</b></span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button>
@@ -31,10 +46,10 @@
         <button class="carousel-arrow" id="nextProjectPage" type="button" aria-label="Ver más proyectos">→</button>
       </div>
       <div class="empty-state" id="emptyState" hidden><div>⌕</div><h3>No encontramos ese proyecto</h3><p>Prueba con otro nombre o categoría.</p></div>
-      <div class="coming-card"><img class="coming-art" src="assets/project-cards/activate-chimal.png" alt="Tarjeta ilustrada de ACTIVATE + CHIMAL" loading="lazy" decoding="async"><div><span class="coming-label">EN DESARROLLO</span><h3>ACTIVATE + CHIMAL</h3><p>Una experiencia deportiva que conecta comunidad, actividad física y tecnología.</p></div><span class="coming-status">APP ANDROID</span></div>
+      <div class="coming-card"><img class="coming-art" src="assets/project-cards/activate-chimal.png" alt="Tarjeta ilustrada de ACTIVATE + CHIMAL" loading="lazy" decoding="async"><div><span class="coming-label">EN DESARROLLO</span><h3>ACTIVATE + CHIMAL</h3><p>Una experiencia deportiva que conecta comunidad, actividad física y tecnología.</p><a class="button button-primary coming-download" href="https://drive.google.com/uc?export=download&amp;id=1ff_ETkc3fBwLRuxeJO97CfydaJ2oKYFk" target="_blank" rel="noopener noreferrer" aria-label="Descargar ACTIVATE + CHIMAL para Android">Descargar app <span aria-hidden="true">↓</span></a></div><span class="coming-status">APP ANDROID</span></div>
     </section>
 
-    <section class="about-section section-wrap" id="sobre-mi"><div class="about-orb"></div><div class="eyebrow">02 / DETRÁS DE LA PANTALLA</div><div class="about-layout"><div><h2>La tecnología es<br>mi <span class="gradient-text">lienzo.</span></h2></div><div class="about-text"><p class="about-intro">Hola, soy <strong>[TU NOMBRE]</strong>, desarrollador de proyectos digitales.</p><p>Me gusta transformar ideas en herramientas y experiencias que las personas puedan utilizar. Este portafolio reúne algunos de mis trabajos, desde plataformas educativas hasta sitios creativos y aplicaciones.</p><div class="skill-tags"><span>Desarrollo web</span><span>Python</span><span>HTML · CSS · JS</span><span>Diseño digital</span><span>Solución de problemas</span></div></div></div></section>
+    <section class="about-section section-wrap" id="sobre-mi"><div class="about-orb"></div><div class="eyebrow">02 / DETRÁS DE LA PANTALLA</div><div class="about-layout"><div><h2>La tecnología es<br>mi <span class="gradient-text">lienzo.</span></h2></div><div class="about-text"><p class="about-intro">Hola, soy <strong>AXEL FIERROS</strong>, desarrollador de proyectos digitales.</p><p>Me gusta transformar ideas en herramientas y experiencias que las personas puedan utilizar. Este portafolio reúne algunos de mis trabajos, desde plataformas educativas hasta sitios creativos y aplicaciones.</p><div class="skill-tags"><span>Desarrollo web</span><span>Python</span><span>HTML · CSS · JS</span><span>Diseño digital</span><span>Solución de problemas</span></div></div></div></section>
 
     <section class="contact-section section-wrap" id="contacto"><div class="contact-panel"><div class="eyebrow">03 / CONECTEMOS</div><h2>¿Tienes una idea<br>en mente<span class="gradient-text">?</span></h2><p>Este espacio está abierto a nuevas ideas, colaboraciones y oportunidades para crear.</p><a class="button button-primary" href="mailto:TU_CORREO@EJEMPLO.COM?subject=Contacto%20desde%20MY%20DIGITAL%20WORLD">Enviar un mensaje <span>↗</span></a><div class="contact-decoration">M<span>.</span></div></div></section>
   </main>

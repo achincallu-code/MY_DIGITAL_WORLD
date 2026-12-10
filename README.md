@@ -3,7 +3,7 @@ Portafolio web responsive en HTML, CSS y JavaScript puro.
 
 ## Estructura
 - `index.html`: contenido y secciones principales.
-- `css/styles.css`: identidad visual, tarjetas glass, botones flotantes, diseño adaptable y animaciones.
+- `css/styles.css`: identidad visual, pantalla de carga, tarjetas glass, botones flotantes, diseño adaptable y animaciones.
 - `js/projects.js`: catálogo de proyectos publicados y sus enlaces; ACTIVATE + CHIMAL se añade en vistas compactas como proyecto en desarrollo.
 - `js/main.js`: buscador, filtros, navegación móvil, vista previa y botón flotante para volver al inicio.
 - `assets/galaxy-mobile.png` y `assets/galaxy-wide.png`: fondos galácticos para celulares y para tablets/computadoras.
@@ -13,7 +13,7 @@ Portafolio web responsive en HTML, CSS y JavaScript puro.
 En pantallas de hasta 900 px, el catálogo presenta las 14 tarjetas del PDF en páginas deslizables de tres columnas (nueve proyectos por página), con gestos táctiles y controles anterior/siguiente. En escritorio se conserva la cuadrícula original de 13 proyectos publicados y la tarjeta de ACTIVATE + CHIMAL por separado.
 
 ## Personalización antes de publicar
-1. En `index.html`, sustituye `[TU NOMBRE]` por tu nombre de desarrollador.
+1. El perfil ya muestra **AXEL FIERROS**; puedes cambiarlo en `index.html` si lo necesitas.
 2. Sustituye `TU_CORREO@EJEMPLO.COM` por el correo que quieras mostrar.
 3. Si tienes una URL pública de ACTIVATE + CHIMAL, puedes añadirla al catálogo de `js/projects.js`.
 4. Abre `index.html` localmente para probar.

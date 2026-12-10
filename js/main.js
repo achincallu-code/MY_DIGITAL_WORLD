@@ -1,4 +1,22 @@
 (() => {
+ const pageLoader=document.querySelector('#pageLoader');
+ if(pageLoader){
+  const startedAt=performance.now();
+  const minimumVisibleTime=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:700;
+  let dismissed=false;
+  const dismiss=()=>{
+   if(dismissed)return;
+   dismissed=true;
+   window.clearTimeout(fallbackTimer);
+   window.setTimeout(()=>{
+    pageLoader.classList.add('is-hidden');
+    pageLoader.setAttribute('aria-hidden','true');
+   },Math.max(0,minimumVisibleTime-(performance.now()-startedAt)));
+  };
+  const fallbackTimer=window.setTimeout(dismiss,8000);
+  if(document.readyState==='complete')dismiss();
+  else window.addEventListener('load',dismiss,{once:true});
+ }
  const grid=document.querySelector('#projectGrid'), search=document.querySelector('#searchInput'), filters=document.querySelector('#filters'), count=document.querySelector('#visibleCount'), empty=document.querySelector('#emptyState');
  const carouselControls=document.querySelector('#mobileCarouselControls'), previousPage=document.querySelector('#previousProjectPage'), nextPage=document.querySelector('#nextProjectPage'), pageStatus=document.querySelector('#projectPageStatus');
  const compactCatalog=window.matchMedia('(max-width: 900px)'), allCount=filters.querySelector('[data-filter="todos"] span');
@@ -10,7 +28,7 @@
   const image=mobile&&p.mobileImage?p.mobileImage:p.image;
   return `<article class="project-card${p.comingSoon?' project-card-coming':''}">
    ${p.comingSoon?`<div class="card-art-button card-art-static" style="aspect-ratio:${safe(frameRatio)}"><img src="${safe(image)}" alt="${safe(p.name)}" loading="lazy" decoding="async"></div>`:`<button class="card-art-button" type="button" style="aspect-ratio:${safe(frameRatio)}" data-preview="${safe(p.name)}" aria-label="Abrir vista previa de ${safe(p.name)}"><img src="${safe(image)}" alt="" loading="lazy" decoding="async"></button>`}
-   ${p.comingSoon?'<span class="mobile-coming-label">En desarrollo</span>':`<div class="card-actions"><button class="preview-button" data-preview="${safe(p.name)}">Vista previa <span>↗</span></button><a class="visit-button" href="${safe(p.url)}" target="_blank" rel="noopener">Visitar sitio <span>↗</span></a></div>`}
+   ${p.comingSoon?`<span class="mobile-coming-label">En desarrollo</span>${p.downloadUrl?`<div class="card-actions"><a class="visit-button" href="${safe(p.downloadUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Descargar ${safe(p.name)} para Android">Descargar app <span aria-hidden="true">↓</span></a></div>`:''}`:`<div class="card-actions"><button class="preview-button" data-preview="${safe(p.name)}">Vista previa <span>↗</span></button><a class="visit-button" href="${safe(p.url)}" target="_blank" rel="noopener">Visitar sitio <span>↗</span></a></div>`}
   </article>`;
  }
  function updateCarouselControls(){
@@ -24,6 +42,7 @@
   previousPage.disabled=current===0;
   nextPage.disabled=current>=total-1;
  }
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target)}}),{threshold:.12});
  function render(){
   const projects=window.PROJECTS.filter(p=>compactCatalog.matches||!p.mobileOnly);
   if(compactCatalog.matches)projects.sort((a,b)=>mobileOrder.indexOf(a.name)-mobileOrder.indexOf(b.name));
@@ -44,6 +63,7 @@
   }
   grid.scrollLeft=0;
   updateCarouselControls();
+  grid.querySelectorAll('.project-card').forEach(el=>observer.observe(el));
  }
  render();
  compactCatalog.addEventListener('change',render);
@@ -70,5 +90,5 @@
  function updateFloatingTop(){floatingTop.classList.toggle('visible',window.scrollY>420)}
  window.addEventListener('scroll',updateFloatingTop,{passive:true});
  updateFloatingTop();
- const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.section-wrap,.project-card,.coming-card').forEach(el=>observer.observe(el));
+ document.querySelectorAll('.section-wrap,.coming-card').forEach(el=>observer.observe(el));
 })();
