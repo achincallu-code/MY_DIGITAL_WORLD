@@ -82,7 +82,17 @@
  const modal=document.querySelector('#previewModal'),frame=document.querySelector('#previewFrame'),loading=document.querySelector('#frameLoading');
  function openPreview(p){document.querySelector('#modalTitle').textContent=p.name;document.querySelector('#openProject').href=p.url;loading.classList.remove('hide');frame.src=p.url;modal.showModal();}
  frame.addEventListener('load',()=>loading.classList.add('hide'));
- function close(){modal.close();frame.src='about:blank'}
+ let closeTimer;
+ function finishClose(){if(!modal.open)return;window.clearTimeout(closeTimer);modal.close()}
+ function close(){
+  if(!modal.open||modal.classList.contains('is-closing'))return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finishClose();return}
+  modal.classList.add('is-closing');
+  closeTimer=window.setTimeout(finishClose,320);
+ }
+ modal.addEventListener('animationend',e=>{if(e.target===modal&&e.animationName==='previewModalOut')finishClose()});
+ modal.addEventListener('close',()=>{modal.classList.remove('is-closing');frame.src='about:blank'});
+ modal.addEventListener('cancel',e=>{e.preventDefault();close()});
  document.querySelector('#modalClose').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});
  const toggle=document.querySelector('#menuToggle'),nav=document.querySelector('#nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}});
  document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();search.focus()}if(e.key==='Escape'&&modal.open)close()});
