@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: my-digital-world
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

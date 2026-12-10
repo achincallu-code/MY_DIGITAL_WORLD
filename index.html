@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="MY DIGITAL WORLD — portafolio de proyectos web y experiencias digitales.">
+  <title>MY DIGITAL WORLD — Portafolio digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="MY DIGITAL WORLD, inicio"><span class="brand-mark">M<span>.</span></span><span>MY DIGITAL <b>WORLD</b></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav" id="nav"><a href="#inicio" class="nav-link active">Inicio</a><a href="#proyectos" class="nav-link">Proyectos</a><a href="#sobre-mi" class="nav-link">Sobre mí</a><a href="#contacto" class="nav-link">Contacto</a><a class="nav-cta" href="#proyectos">Explorar trabajo <span>↗</span></a></nav>
+  </header>
+  <main>
+    <section class="hero section-wrap" id="inicio">
+      <div class="hero-copy" aria-label="Presentación de MY DIGITAL WORLD"></div>
+    </section>
+
+    <section class="projects-section section-wrap" id="proyectos">
+      <div class="section-heading"><div><div class="eyebrow">01 / SELECCIÓN DE TRABAJO</div><h2>Proyectos <span class="gradient-text">destacados.</span></h2><p>Explora las ideas que han tomado forma en la web.</p></div><div class="project-count"><strong id="visibleCount">13</strong><span>PROYECTOS</span></div></div>
+      <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar un proyecto..." autocomplete="off"><kbd>/</kbd></label><div class="filters" id="filters"><button class="filter active" data-filter="todos">Todos <span>13</span></button><button class="filter" data-filter="educacion">Educación</button><button class="filter" data-filter="utilidades">Utilidades</button><button class="filter" data-filter="entretenimiento">Entretenimiento</button><button class="filter" data-filter="creatividad">Creatividad</button></div></div>
+      <div class="project-grid" id="projectGrid" aria-live="polite"></div>
+      <div class="carousel-controls" id="mobileCarouselControls" aria-label="Controles del catálogo" hidden>
+        <button class="carousel-arrow" id="previousProjectPage" type="button" aria-label="Ver proyectos anteriores">←</button>
+        <span class="carousel-status" id="projectPageStatus" aria-live="polite"></span>
+        <button class="carousel-arrow" id="nextProjectPage" type="button" aria-label="Ver más proyectos">→</button>
+      </div>
+      <div class="empty-state" id="emptyState" hidden><div>⌕</div><h3>No encontramos ese proyecto</h3><p>Prueba con otro nombre o categoría.</p></div>
+      <div class="coming-card"><img class="coming-art" src="assets/project-cards/activate-chimal.png" alt="Tarjeta ilustrada de ACTIVATE + CHIMAL" loading="lazy" decoding="async"><div><span class="coming-label">EN DESARROLLO</span><h3>ACTIVATE + CHIMAL</h3><p>Una experiencia deportiva que conecta comunidad, actividad física y tecnología.</p></div><span class="coming-status">APP ANDROID</span></div>
+    </section>
+
+    <section class="about-section section-wrap" id="sobre-mi"><div class="about-orb"></div><div class="eyebrow">02 / DETRÁS DE LA PANTALLA</div><div class="about-layout"><div><h2>La tecnología es<br>mi <span class="gradient-text">lienzo.</span></h2></div><div class="about-text"><p class="about-intro">Hola, soy <strong>[TU NOMBRE]</strong>, desarrollador de proyectos digitales.</p><p>Me gusta transformar ideas en herramientas y experiencias que las personas puedan utilizar. Este portafolio reúne algunos de mis trabajos, desde plataformas educativas hasta sitios creativos y aplicaciones.</p><div class="skill-tags"><span>Desarrollo web</span><span>Python</span><span>HTML · CSS · JS</span><span>Diseño digital</span><span>Solución de problemas</span></div></div></div></section>
+
+    <section class="contact-section section-wrap" id="contacto"><div class="contact-panel"><div class="eyebrow">03 / CONECTEMOS</div><h2>¿Tienes una idea<br>en mente<span class="gradient-text">?</span></h2><p>Este espacio está abierto a nuevas ideas, colaboraciones y oportunidades para crear.</p><a class="button button-primary" href="mailto:TU_CORREO@EJEMPLO.COM?subject=Contacto%20desde%20MY%20DIGITAL%20WORLD">Enviar un mensaje <span>↗</span></a><div class="contact-decoration">M<span>.</span></div></div></section>
+  </main>
+  <footer class="footer section-wrap"><a class="brand" href="#inicio"><span class="brand-mark">M<span>.</span></span><span>MY DIGITAL <b>WORLD</b></span></a><span>Diseñado para convertir ideas en experiencias.</span><span>© 2026 · MY DIGITAL WORLD</span></footer>
+
+  <a class="floating-top" id="floatingTop" href="#inicio" aria-label="Volver al inicio" title="Volver al inicio"><span aria-hidden="true">↑</span></a>
+  <dialog class="preview-modal" id="previewModal"><div class="modal-head"><div><span class="modal-kicker">VISTA PREVIA</span><h3 id="modalTitle">Proyecto</h3></div><div class="modal-actions"><a id="openProject" class="button button-small button-primary" href="#" target="_blank" rel="noopener">Abrir sitio ↗</a><button class="modal-close" id="modalClose" aria-label="Cerrar vista previa">×</button></div></div><div class="preview-frame-wrap"><div class="frame-loading" id="frameLoading">Cargando vista previa…</div><iframe id="previewFrame" title="Vista previa del proyecto" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="modal-note">Algunos sitios pueden impedir mostrarse dentro de esta ventana. Si ocurre, utiliza «Abrir sitio».</p></dialog>
+  <script src="js/projects.js"></script><script src="js/main.js"></script>
+</body></html>
