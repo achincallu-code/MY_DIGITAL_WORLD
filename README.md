@@ -7,6 +7,7 @@ Portafolio web responsive en HTML, CSS y JavaScript puro.
 - `js/projects.js`: catálogo de proyectos publicados y sus enlaces; ACTIVATE + CHIMAL se añade en vistas compactas como proyecto en desarrollo.
 - `js/main.js`: buscador, filtros, navegación móvil, vista previa y botón flotante para volver al inicio.
 - `assets/galaxy-mobile.png` y `assets/galaxy-wide.png`: fondos galácticos para celulares y para tablets/computadoras.
+- `assets/profile-avatar.png`: imagen de perfil utilizada como icono de marca y favicon.
 - `assets/project-cards/mobile/`: recortes cuadrados del PDF usados solo en el catálogo móvil; las imágenes de escritorio permanecen sin cambios.
 
 En pantallas de hasta 900 px, el catálogo presenta las 14 tarjetas del PDF en páginas deslizables de tres columnas (nueve proyectos por página), con gestos táctiles y controles anterior/siguiente. En escritorio se conserva la cuadrícula original de 13 proyectos publicados y la tarjeta de ACTIVATE + CHIMAL por separado.
